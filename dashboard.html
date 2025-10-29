@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Cloud Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #0072ff;
+            color: white;
+        }
+        form {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .choose-btn {
+            background-color: #0072ff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+        .choose-btn:hover {
+            background-color: #005ccc;
+        }
+        .upload-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+        #fileName {
+            margin-left: 10px;
+            font-style: italic;
+        }
+        .logout {
+            float: right;
+            margin-top: -60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ username }}!</h1>
+        <a href="/logout" class="logout">Logout</a>
+
+        <h2>Upload a New File</h2>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label for="fileInput" class="choose-btn" id="chooseLabel">Choose File</label>
+            <input type="file" id="fileInput" name="file" required>
+            <span id="fileName">No file chosen</span>
+            <button type="submit" class="upload-btn">Upload</button>
+        </form>
+
+        <h2>Your Files</h2>
+        {% if files %}
+        <table>
+            <tr>
+                <th>Filename</th>
+                <th>Download</th>
+            </tr>
+            {% for file in files %}
+            <tr>
+                <td>{{ file['filename'] }}</td>
+                <td><a href="/download/{{ file['filename'] }}">Download</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No files uploaded yet.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('chooseLabel').addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+        document.getElementById('fileInput').addEventListener('change', function() {
+            const fileName = this.files.length > 0 ? this.files[0].name : "No file chosen";
+            document.getElementById('fileName').textContent = fileName;
+        });
+    </script>
+</body>
+</html>
